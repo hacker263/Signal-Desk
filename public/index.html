@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1017">
+  <meta name="referrer" content="no-referrer">
+  <title>Flight Deck · Aviator Flight Recorder</title>
+  <link rel="stylesheet" href="/deck.css">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/deck-settings.css">
+  <link rel="stylesheet" href="/deck-flight.css">
+  <script type="module" src="/deck.js"></script>
+</head>
+<body>
+  <a href="#deck" class="skip">Skip to workspace</a>
+  <div id="connection" class="splash">
+    <img width="54" height="48" src="/mark.svg" alt="">
+    <h1>Flight Deck</h1>
+    <p id="connectionMessage" role="status">Connecting to the recorder…</p>
+    <button hidden id="reconnect" type="button" data-do="refresh">Try again</button>
+    <noscript>Turn on JavaScript to open the dashboard.</noscript>
+  </div>
+  <div id="signIn" class="splash" hidden>
+    <div class="login panel">
+      <img src="/mark.svg" alt="" width="48" height="42">
+      <h1>Open Flight Deck</h1>
+      <p>Type <strong>code</strong> in the Flight Recorder console for a one-time code. Enter it here within 90 seconds.</p>
+      <form id="access">
+        <label for="code">Recorder access code</label>
+        <input id="code" autocomplete="off" type="password" placeholder="Enter code" required maxlength="512" spellcheck="false" autocapitalize="off">
+        <button type="submit" class="primary">Connect</button>
+        <p id="authError" role="alert"></p>
+      </form>
+    </div>
+  </div>
+  <div id="workspace" hidden>
+    <header class="masthead">
+      <div class="shell header-inner">
+        <a class="brand" href="#overview"><img src="/mark.svg" alt="" width="41" height="36">Flight Deck</a>
+        <nav aria-label="Workspace">
+          <a href="#overview"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
+          <a href="#log"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Flight log</a>
+          <a href="#exports"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Exports</a>
+          <a href="#health"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h5l3-9 5 16 3-7h4"/></svg>Health</a>
+        </nav>
+        <div id="session"></div>
+      </div>
+    </header>
+    <div id="mode"></div>
+    <div id="outage" role="alert" hidden></div>
+    <main class="shell" id="deck" tabindex="-1"></main>
+    <footer class="shell" id="footer"></footer>
+  </div>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div id="dialogContent"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

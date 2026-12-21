@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Original plan view. The aircraft is a lane marker, not a game animation. -->
+  <defs>
+    <pattern id="graticule" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path stroke="currentColor" stroke-opacity=".065" stroke-width=".7" d="M26 0H0v26" fill="none"/>
+      <path stroke="currentColor" stroke-opacity=".18" stroke-width=".65" d="M0 2V0h2" fill="none"/>
+    </pattern>
+    <linearGradient id="plate">
+      <stop stop-color="#53687b"/><stop offset=".25" stop-color="#c4ced5"/><stop offset=".56" stop-color="#f7faf9"/><stop offset=".8" stop-color="#d2e0e7"/><stop offset="1" stop-color="#8498a7"/>
+    </linearGradient>
+    <linearGradient id="foils" x1=".26" x2=".35" y1="0" y2="1">
+      <stop stop-color="#f4f8fa"/><stop offset=".25" stop-color="#d1dee6"/><stop offset=".65" stop-color="#a5b9c7"/><stop offset=".89" stop-color="#728ca0"/><stop offset="1" stop-color="#afbfc9"/>
+    </linearGradient>
+    <linearGradient id="visor" x1=".8" y1="0" x2="0" y2="1">
+      <stop stop-color="#244659"/><stop offset=".24" stop-color="#46667a"/><stop offset=".4" stop-color="#244054"/><stop offset=".56" stop-color="#19364b"/><stop offset="1" stop-color="#0c2034"/>
+    </linearGradient>
+    <g id="wing">
+      <path fill="url(#foils)" d="M5-24 89.5-8q6 1 6 7l.3 7.3q.2 4-4 4.6L9 17 1 9Z" stroke="#c3d5e0" stroke-width=".8"/>
+      <path d="m9-20 79 14.1q5 .9 5.2 4" stroke="#f3fdff" stroke-width=".85" fill="none"/>
+      <path d="M14 7.2 94 5M23 7V-19M45 6.2v-21M69 5.4V-10M51 15V6.5M85 12V5M30 15.5V7" stroke="#43566c" stroke-width=".7" fill="none" opacity=".7"/>
+      <path d="M79-10 90-8q6 1 6 7v7q0 5-5 5l-12 1ZM70-12.1l5.8 1.2v23.3l-5.8.5Z" fill="currentColor"/>
+      <path d="m79 0 16-1v6l-16 .4Z" fill="#253b53" opacity=".55"/>
+      <path d="M19-20v36l-6 1V-21Z" fill="#3d5664" opacity=".5"/>
+      <path d="M9 4 46 1l-4 2-30 4Z" fill="#495967" opacity=".44"/>
+      <path d="M90-7h3q2 1 2 3" fill="none" stroke="#eef9ff" stroke-width="1.2"/>
+      <path d="M18 15v4l2-.2v-4m18-1v3l2-.2v-3M59 12v3l1.5-.2v-3" fill="#718997"/>
+    </g>
+    <g id="tail">
+      <path d="m2 64 30 10q3 1 3 5v6q0 2-3 2L4 84Z" fill="url(#foils)" stroke="#d0e0e8" stroke-width=".8"/>
+      <path fill="currentColor" d="m25 72 7 2q3 1 3 5v6q0 2-3 2l-7-.6Z"/>
+      <path fill="none" stroke="#506376" stroke-width=".7" d="M6 78.4 34 81M19 80v6"/>
+    </g>
+    <g id="prop">
+      <path d="M0-76Q-10-79-15-77L-36-74q-5 1 0 2l23-1q5 .5 13-3" fill="#94a9b6"/>
+      <path d="m-30-74.9-6 1q-5 1 0 2l6-.3Z" fill="currentColor"/>
+    </g>
+    <g id="tick">
+      <path d="M0-103v8M103 0h-8M0 103v-8M-103 0h8" stroke="currentColor" stroke-width="1.1"/>
+    </g>
+  </defs>
+  <symbol id="instruments" viewBox="0 0 320 216">
+    <rect x="0" y="0" width="320" height="216" fill="url(#graticule)"/>
+    <g transform="translate(172 108)" fill="none" stroke="currentColor">
+      <g opacity=".35">
+        <circle r="99" stroke-width=".55"/>
+        <circle r="95" stroke-width="4" stroke-dasharray=".8 7.49"/>
+        <use href="#tick"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(60)"/>
+        <circle r="68" stroke-width=".7" stroke-dasharray="2 4"/>
+      </g>
+      <g opacity=".23" stroke-width=".7">
+        <path d="M-139 0h280M0-120v240M-129 88 121-82M-87-124 82 116" stroke-dasharray="8 7"/>
+        <path d="M-147 104q63 4 94-23L100-124m-219 52h34m-17-17v34M86 72h34m-17-17v34"/>
+        <path d="M-136 72h22m-11-11v22M71-89h20m-10-10v20"/>
+      </g>
+      <path opacity=".69" d="M-100-20a102 102 0 0 1 35-58M99 21a102 102 0 0 1-35 58" stroke-width="1.6"/>
+      <path opacity=".54" stroke-dasharray="3 4" d="M-135 102Q-89 97-55 77L85-116"/>
+      <path opacity=".72" d="m54-88 8-6-.2 10Z" fill="currentColor"/>
+    </g>
+  </symbol>
+  <symbol id="ground-shadow" viewBox="0 0 320 216">
+    <g transform="translate(172 105) rotate(36) scale(.96)">
+      <path fill="#000" opacity=".31" transform="translate(5 7)" d="M-4-72q-9 4-8 48L-90-9q-6 1-6 6v13l85 7 6 48-30 10v12l31-2 4 12 4-12 31 2V75L5 65l6-48 85-7V-3q0-5-6-6L12-24q1-44-8-48Z"/>
+    </g>
+  </symbol>
+  <symbol id="plan" viewBox="0 0 320 216">
+    <g transform="translate(172 105) rotate(36) scale(.96)">
+      <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+      <use href="#tail"/><use href="#tail" transform="scale(-1 1)"/>
+      <path d="M-8-68C-14-47-13-9-10 14L-4 78Q0 94 4 78L10 14C13-9 14-47 8-68Z" fill="url(#plate)" stroke="#dbe7ec" stroke-width=".8"/>
+      <path fill="currentColor" d="M-10-59Q0-63 10-59l-2-10H-8Zm-1 15 8 17 2 71L-9 11Zm22 0L3-27 1 44l8-33Z"/>
+      <path d="M-11-54Q0-58 11-54M-10 17q10 3 20 0M-7 40q7 3 14 0M-5 58q5 3 10 0" stroke="#6d8497" fill="none" stroke-width=".75"/>
+      <path d="M0-43q10 0 10 20L8 0Q7 14 0 19-7 14-8 0l-2-23q0-20 10-20Z" fill="#274152" stroke="#f5f9fa" stroke-width="1"/>
+      <path d="M0-40q8 0 8 15L6 0Q5 12 0 16-5 12-6 0l-2-25q0-15 8-15Z" fill="url(#visor)"/>
+      <path d="M-9-28q9 5 18 0M-9-11q9 5 18 0M-7 4q7 4 14 0" fill="none" stroke="#adbecb" stroke-width="1.5"/>
+      <path d="M3-37q5 4 4 17L5-2 4-28Z" fill="#b7dce6" opacity=".65"/>
+      <path d="M-3 52Q-5 78 0 94q5-16 3-42Z" fill="currentColor"/>
+      <path d="m0 48 1 35-1 11-2-17Z" fill="#ecf3f5"/>
+      <path d="M-8-67q0-6 5-6h6q5 0 5 6Z" fill="url(#plate)"/>
+      <use href="#prop"/><use href="#prop" transform="rotate(180 0 -76)"/>
+      <path d="M-4-72q0-11 4-11t4 11Z" fill="currentColor" stroke="#f0fcfc" stroke-width=".6"/>
+    </g>
+  </symbol>
+</svg>

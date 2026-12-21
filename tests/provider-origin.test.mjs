@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { BrowserLane, trustedProvider, renderedFrame } from '../src/browser.mjs';
+const provider = 'https://aviator-next.spribegaming.com';
+const wrapper = 'https://aviaport.spribegaming.com';
+const lane = new BrowserLane({account:'1',profile:'test-only',executablePath:'not-started'});
+const root = {};
+const page = {mainFrame: () => root};
+const node = (url, parent, visible = true) => ({url: () => url, parentFrame: () => parent, isDetached: () => false, frameElement: async () => ({evaluate: async () => visible, dispose: async () => {}})});
+const chain = (url, visible = true) => node(provider, node(url, root, visible));
+test('guard and candidate match only the game origin', () => { assert.deepEqual(lane._guard(true).allowedOrigins, [provider]); assert.equal(trustedProvider(provider + '/game'), true); assert.equal(trustedProvider(wrapper), false); });
+test('accepts the observed wrapper as a visible ancestor', async () => assert.equal(await renderedFrame(chain(wrapper), page), true));
+test('rejects lookalike or insecure ancestors', async () => { assert.equal(await renderedFrame(chain(wrapper + '.evil.invalid'), page), false); assert.equal(await renderedFrame(chain(wrapper.replace('https:', 'http:')), page), false); });
+test('rejects an obscured ancestor', async () => assert.equal(await renderedFrame(chain(wrapper, false), page), false));
